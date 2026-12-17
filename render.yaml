@@ -1,0 +1,18 @@
+# Render Blueprint: free web service built from the Dockerfile. Connect the repo, click "Apply".
+services:
+  - type: web
+    name: regdoc-rag
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: EMBEDDER
+        value: fast
+      - key: RATE_LIMIT_PER_MIN
+        value: "30"
+      # Optional. Leave unset to run fully offline (extractive answers). Set in the Render dashboard, never in git.
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: openai/gpt-4o-mini

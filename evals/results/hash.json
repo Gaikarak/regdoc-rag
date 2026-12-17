@@ -1,0 +1,90 @@
+{
+  "n_questions": 62,
+  "n_answerable": 50,
+  "n_unanswerable": 12,
+  "corpus": "21 CFR Part 11, 21 CFR Part 210, 21 CFR Part 211",
+  "embedder": "hash-512",
+  "abstention_split": "held-out test split (odd-indexed questions); threshold fitted on dev split only",
+  "rows": [
+    {
+      "mode": "bm25",
+      "recall_at_k": 0.94,
+      "mrr": 0.924,
+      "citation_hit": 0.9783,
+      "groundedness": 1.0,
+      "abstain_recall": 1.0,
+      "false_abstain": 0.08,
+      "recall_by_type": {
+        "direct": 1.0,
+        "paraphrase": 0.875,
+        "multihop": 0.7143
+      },
+      "p50_ms": 4.18,
+      "p95_ms": 6.43
+    },
+    {
+      "mode": "vector",
+      "recall_at_k": 0.92,
+      "mrr": 0.8097,
+      "citation_hit": 0.913,
+      "groundedness": 1.0,
+      "abstain_recall": 0.8333,
+      "false_abstain": 0.08,
+      "recall_by_type": {
+        "direct": 0.9714,
+        "paraphrase": 0.75,
+        "multihop": 0.8571
+      },
+      "p50_ms": 3.91,
+      "p95_ms": 5.53
+    },
+    {
+      "mode": "hybrid",
+      "recall_at_k": 0.92,
+      "mrr": 0.9033,
+      "citation_hit": 0.9348,
+      "groundedness": 1.0,
+      "abstain_recall": 0.8333,
+      "false_abstain": 0.08,
+      "recall_by_type": {
+        "direct": 0.9714,
+        "paraphrase": 0.75,
+        "multihop": 0.8571
+      },
+      "p50_ms": 4.15,
+      "p95_ms": 5.92
+    },
+    {
+      "mode": "hybrid+graph",
+      "recall_at_k": 0.9,
+      "mrr": 0.9,
+      "citation_hit": 0.9348,
+      "groundedness": 1.0,
+      "abstain_recall": 1.0,
+      "false_abstain": 0.08,
+      "recall_by_type": {
+        "direct": 0.9429,
+        "paraphrase": 0.75,
+        "multihop": 0.8571
+      },
+      "p50_ms": 4.03,
+      "p95_ms": 5.85
+    },
+    {
+      "mode": "hybrid+graph+rerank",
+      "recall_at_k": 0.96,
+      "mrr": 0.9117,
+      "citation_hit": 0.9783,
+      "groundedness": 1.0,
+      "abstain_recall": 1.0,
+      "false_abstain": 0.08,
+      "recall_by_type": {
+        "direct": 1.0,
+        "paraphrase": 0.75,
+        "multihop": 1.0
+      },
+      "p50_ms": 7.49,
+      "p95_ms": 9.48
+    }
+  ]
+}

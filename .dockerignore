@@ -1,0 +1,8 @@
+.git
+__pycache__
+.pytest_cache
+data/index
+data/index_fixture
+tests
+docs
+*.md

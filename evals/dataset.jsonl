@@ -1,0 +1,62 @@
+{"question": "What information must a signed electronic record show about the signer?", "gold": ["11.50"], "type": "direct", "require_all": false, "answerable": true, "id": "q01"}
+{"question": "Can an electronic signature be reassigned to another person?", "gold": ["11.100"], "type": "direct", "require_all": false, "answerable": true, "id": "q02"}
+{"question": "How must signatures be linked to their records?", "gold": ["11.70"], "type": "direct", "require_all": false, "answerable": true, "id": "q03"}
+{"question": "What must be done about lost or stolen password tokens or cards?", "gold": ["11.300"], "type": "direct", "require_all": false, "answerable": true, "id": "q04"}
+{"question": "How many identification components must a non-biometric electronic signature use?", "gold": ["11.200"], "type": "direct", "require_all": false, "answerable": true, "id": "q05"}
+{"question": "What must be validated for a closed electronic records system?", "gold": ["11.10"], "type": "direct", "require_all": false, "answerable": true, "id": "q06"}
+{"question": "What is the quality control unit responsible for?", "gold": ["211.22"], "type": "direct", "require_all": false, "answerable": true, "id": "q07"}
+{"question": "How often must equipment be cleaned and maintained?", "gold": ["211.67"], "type": "direct", "require_all": false, "answerable": true, "id": "q08"}
+{"question": "Must computers used in manufacturing be calibrated or checked?", "gold": ["211.68"], "type": "direct", "require_all": false, "answerable": true, "id": "q09"}
+{"question": "How long must batch production records be retained?", "gold": ["211.180"], "type": "direct", "require_all": false, "answerable": true, "id": "q10"}
+{"question": "What must an equipment cleaning and use log show?", "gold": ["211.182"], "type": "direct", "require_all": false, "answerable": true, "id": "q11"}
+{"question": "What must batch production and control records include?", "gold": ["211.188"], "type": "direct", "require_all": false, "answerable": true, "id": "q12"}
+{"question": "Who reviews production records before a batch is released?", "gold": ["211.192"], "type": "direct", "require_all": false, "answerable": true, "id": "q13"}
+{"question": "How are complaints about a drug product handled?", "gold": ["211.198"], "type": "direct", "require_all": false, "answerable": true, "id": "q14"}
+{"question": "How are returned drug products handled?", "gold": ["211.204"], "type": "direct", "require_all": false, "answerable": true, "id": "q15"}
+{"question": "How long must reserve samples of active ingredients be retained?", "gold": ["211.170"], "type": "direct", "require_all": false, "answerable": true, "id": "q16"}
+{"question": "Is a written stability testing program required?", "gold": ["211.166"], "type": "direct", "require_all": false, "answerable": true, "id": "q17"}
+{"question": "What must happen to a lot of components before it can be used?", "gold": ["211.84"], "type": "direct", "require_all": false, "answerable": true, "id": "q18"}
+{"question": "Who approves written procedures for production and process control?", "gold": ["211.100"], "type": "direct", "require_all": false, "answerable": true, "id": "q19"}
+{"question": "What are the requirements for packaging and labeling operations?", "gold": ["211.130"], "type": "direct", "require_all": false, "answerable": true, "id": "q20"}
+{"question": "What must laboratory records include?", "gold": ["211.194"], "type": "direct", "require_all": false, "answerable": true, "id": "q21"}
+{"question": "What is the scope of the electronic records and signatures rule?", "gold": ["11.1"], "type": "direct", "require_all": false, "answerable": true, "id": "q22"}
+{"question": "What are the lighting requirements for manufacturing facilities?", "gold": ["211.44"], "type": "direct", "require_all": false, "answerable": true, "id": "q23"}
+{"question": "What are the requirements for reprocessing drug products?", "gold": ["211.115"], "type": "direct", "require_all": false, "answerable": true, "id": "q24"}
+{"question": "What time limits apply to production steps?", "gold": ["211.111"], "type": "direct", "require_all": false, "answerable": true, "id": "q25"}
+{"question": "What testing is required before release for distribution?", "gold": ["211.165"], "type": "direct", "require_all": false, "answerable": true, "id": "q26"}
+{"question": "What are the tamper-evident packaging requirements for over-the-counter products?", "gold": ["211.132"], "type": "direct", "require_all": false, "answerable": true, "id": "q27"}
+{"question": "What is required to prevent penicillin contamination?", "gold": ["211.176"], "type": "direct", "require_all": false, "answerable": true, "id": "q28"}
+{"question": "What requirements apply to laboratory animals used for testing?", "gold": ["211.173"], "type": "direct", "require_all": false, "answerable": true, "id": "q29"}
+{"question": "What are the requirements for filters used in drug production?", "gold": ["211.72"], "type": "direct", "require_all": false, "answerable": true, "id": "q30"}
+{"question": "How is labeling issued and controlled?", "gold": ["211.125"], "type": "direct", "require_all": false, "answerable": true, "id": "q31"}
+{"question": "How must in-process materials be sampled and tested?", "gold": ["211.110"], "type": "direct", "require_all": false, "answerable": true, "id": "q32"}
+{"question": "What controls apply to distribution procedures?", "gold": ["211.150"], "type": "direct", "require_all": false, "answerable": true, "id": "q33"}
+{"question": "What qualifications must personnel have?", "gold": ["211.25"], "type": "direct", "require_all": false, "answerable": true, "id": "q34"}
+{"question": "What are the requirements for warehousing procedures?", "gold": ["211.142"], "type": "direct", "require_all": false, "answerable": true, "id": "q35"}
+{"question": "Can someone's e-signature be copy-pasted onto another document?", "gold": ["11.70"], "type": "paraphrase", "require_all": false, "answerable": true, "id": "q36"}
+{"question": "Do passwords need to expire or be periodically revised?", "gold": ["11.300"], "type": "paraphrase", "require_all": false, "answerable": true, "id": "q37"}
+{"question": "Who decides whether a batch can leave the building?", "gold": ["211.22", "211.192"], "type": "paraphrase", "require_all": false, "answerable": true, "id": "q38"}
+{"question": "Do the PLCs and computers running the line need scheduled checks?", "gold": ["211.68"], "type": "paraphrase", "require_all": false, "answerable": true, "id": "q39"}
+{"question": "How long do I keep the paperwork for each production lot?", "gold": ["211.180"], "type": "paraphrase", "require_all": false, "answerable": true, "id": "q40"}
+{"question": "Does a person's digital signature need to prove who they are before it is issued?", "gold": ["11.100"], "type": "paraphrase", "require_all": false, "answerable": true, "id": "q41"}
+{"question": "What proof do we need that equipment was cleaned before the next batch?", "gold": ["211.182"], "type": "paraphrase", "require_all": false, "answerable": true, "id": "q42"}
+{"question": "What happens when a customer sends back product?", "gold": ["211.204"], "type": "paraphrase", "require_all": false, "answerable": true, "id": "q43"}
+{"question": "What controls apply to open systems, and which closed-system controls carry over?", "gold": ["11.30", "11.10"], "type": "multihop", "require_all": true, "answerable": true, "id": "q44"}
+{"question": "How is a drug product's expiration date determined?", "gold": ["211.137", "211.166"], "type": "multihop", "require_all": true, "answerable": true, "id": "q45"}
+{"question": "When a complaint suggests a drug failed its specifications, which section governs the investigation?", "gold": ["211.198", "211.192"], "type": "multihop", "require_all": true, "answerable": true, "id": "q46"}
+{"question": "Where are the terms used in part 211 defined?", "gold": ["211.3", "210.3"], "type": "multihop", "require_all": true, "answerable": true, "id": "q47"}
+{"question": "What exemption allows 3 years of record retention for OTC products without expiration dating, and what are the exemption criteria?", "gold": ["211.180", "211.137"], "type": "multihop", "require_all": true, "answerable": true, "id": "q48"}
+{"question": "How is the yield calculated when automated equipment is involved, and what does the equipment section require?", "gold": ["211.103", "211.68"], "type": "multihop", "require_all": true, "answerable": true, "id": "q49"}
+{"question": "What do receiving records for components include and where is the receiving code defined?", "gold": ["211.184", "211.80"], "type": "multihop", "require_all": true, "answerable": true, "id": "q50"}
+{"question": "What is the maximum fine for violating GDPR?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q51"}
+{"question": "How do I file a 510(k) premarket notification for a medical device?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q52"}
+{"question": "What are the phase III clinical trial enrollment requirements?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q53"}
+{"question": "What is the capital of France?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q54"}
+{"question": "What does ISO 13485 require for design controls?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q55"}
+{"question": "How do I apply for a patent?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q56"}
+{"question": "What is the recommended ibuprofen dosage for adults?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q57"}
+{"question": "How do I renew a pharmacist license in Texas?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q58"}
+{"question": "What are the HIPAA breach notification deadlines?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q59"}
+{"question": "Who won the football world cup in 2010?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q60"}
+{"question": "What are the FDA rules for cosmetic product labeling?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q61"}
+{"question": "How should a hospital pharmacy compound sterile injectables under USP 797?", "gold": [], "type": "unanswerable", "require_all": false, "answerable": false, "id": "q62"}

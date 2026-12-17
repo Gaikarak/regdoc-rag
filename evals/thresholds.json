@@ -1,0 +1,26 @@
+{
+  "hash-512": {
+    "min": {
+      "recall_at_k": 0.92,
+      "mrr": 0.85,
+      "citation_hit": 0.92,
+      "groundedness": 0.95,
+      "abstain_recall": 0.8
+    },
+    "max": {
+      "false_abstain": 0.16
+    }
+  },
+  "bge-small-en-v1.5": {
+    "min": {
+      "recall_at_k": 0.94,
+      "mrr": 0.88,
+      "citation_hit": 0.9,
+      "groundedness": 0.95,
+      "abstain_recall": 0.66
+    },
+    "max": {
+      "false_abstain": 0.2
+    }
+  }
+}

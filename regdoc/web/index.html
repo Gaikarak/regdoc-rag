@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>regdoc: ask the regulations</title>
+<meta name="description" content="Citation-grounded question answering over FDA regulations. Every answer quotes its source and says so when it cannot find one.">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/" aria-label="regdoc home">reg<span>doc</span></a>
+  <nav class="tabs" aria-label="Views">
+    <button class="tab" id="tab-ask" aria-current="page">Ask</button>
+    <button class="tab" id="tab-eval">Evaluation</button>
+  </nav>
+  <p class="corpus" id="corpus" aria-live="polite"></p>
+</header>
+
+<main id="view-ask">
+  <form id="ask-form" class="ask" autocomplete="off">
+    <label for="q" class="sr">Your question</label>
+    <input id="q" name="q" type="text" maxlength="1000" placeholder="Ask about the regulations" required>
+    <button type="submit" id="go">Ask</button>
+  </form>
+  <details class="settings">
+    <summary>Retrieval settings</summary>
+    <label for="mode">Method</label>
+    <select id="mode"></select>
+    <p class="hint">Switch methods to see what each one retrieves for the same question.</p>
+  </details>
+
+  <section id="samples" class="samples" aria-label="Example questions"></section>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <article id="result" class="result" hidden>
+    <div class="answer-col">
+      <div id="answer" class="answer"></div>
+      <div id="trail" class="trail" hidden></div>
+      <div id="meters" class="meters"></div>
+    </div>
+    <aside id="sources" class="sources" aria-label="Sources"></aside>
+    <section id="ledger" class="ledger" aria-label="How the passages were found"></section>
+  </article>
+</main>
+
+<main id="view-eval" hidden>
+  <div id="eval-body" class="eval"></div>
+</main>
+
+<footer class="foot">Answers quote the regulation text. They are not legal advice and not a substitute for the current official text.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
