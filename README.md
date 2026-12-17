@@ -1,8 +1,12 @@
 # regdoc
 
+**Live demo: https://regdoc-rag.onrender.com** (free tier, so the first visit after idle takes about 50 seconds to wake)
+
 **Ask the regulations. Get the clause.** A citation-grounded question-answering system over FDA regulations (21 CFR Parts 11, 210 and 211). Every answer quotes its source text, follows cross-references between sections, and says so when the regulations don't contain an answer.
 
 
+
+![regdoc answering a multi-section question, with the cross-references it followed](docs/demo.png)
 
 ## Why this is built the way it is
 
