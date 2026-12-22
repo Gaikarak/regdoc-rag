@@ -1,4 +1,5 @@
 """Pure metric functions: easy to unit-test, no I/O."""
+
 from __future__ import annotations
 
 

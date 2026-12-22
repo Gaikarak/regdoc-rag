@@ -12,9 +12,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11", cache: pip }
-      - run: pip install -r requirements-dev.txt
+      - run: pip install -r requirements-dev.txt ruff
+      - name: Lint and format check
+        run: ruff check . && ruff format --check .
       - name: Unit and API tests
-        run: python -m pytest -q
+        shell: bash
+        run: python -m pytest -v -ra 2>&1 | tee test-run.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-run, path: test-run.txt }
       - name: Evaluation gate (fails the build if retrieval or abstention quality regresses)
         run: python -m evals.run_eval --embedder hash --gate | tee eval.md
       - name: Publish results to the job summary

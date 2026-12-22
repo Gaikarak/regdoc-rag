@@ -1,5 +1,7 @@
 # regdoc
 
+[![CI](https://github.com/Gaikarak/regdoc-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/Gaikarak/regdoc-rag/actions/workflows/ci.yml)
+
 > **Part of [concord-agent-platform](https://github.com/Gaikarak/concord-agent-platform)**: this component is composed with eight others into one durable, approval-gated agent platform ([live demo](https://concord-agent-platform.onrender.com)).
 
 **Live demo: https://regdoc-rag.onrender.com** (free tier, so the first visit after idle takes about 50 seconds to wake)
@@ -100,3 +102,7 @@ Requests are validated, rate-limited per client (token bucket), and served with 
 ## Data
 
 Source text is the US Code of Federal Regulations, Title 21, from [eCFR](https://www.ecfr.gov) (point-in-time 2026-12-15). It is a US government work in the public domain. Answers quote regulation text and are not legal advice; always check the current official text.
+
+## Evidence
+
+- [Recorded local test run](docs/proof/test-run.txt) with the environment header: 36 passed in 5.28s.
