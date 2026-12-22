@@ -17,7 +17,6 @@ async function boot() {
   try {
     stats = await api("/api/stats");
     $("#corpus").textContent = `${stats.documents.map(d => d.title).join(", ")}: ${stats.chunks} passages, ${stats.graph_edges} cross-references`;
-    $("#q").placeholder = `Ask about ${stats.documents.map(d => d.title).join(", ")}`;
     const sel = $("#mode");
     stats.modes.forEach(m => { const o = el("option", null, MODE_LABEL[m] || m); o.value = m; sel.append(o); });
     sel.value = "hybrid+graph+rerank";
@@ -31,19 +30,24 @@ async function boot() {
   } catch (_) {}
 }
 
-function setStatus(msg, err) { const s = $("#status"); s.textContent = msg || ""; s.className = "status" + (err ? " err" : ""); }
+function setStatus(msg, err, busy) { const s = $("#status"); s.textContent = msg || ""; s.className = "status" + (err ? " err" : "") + (busy ? " busy" : ""); }
 
 $("#ask-form").addEventListener("submit", (e) => { e.preventDefault(); ask($("#q").value); });
 
+let asking = 0;  // id of the latest question: a slower, older answer must not overwrite a newer one
 async function ask(q) {
   q = q.trim(); if (!q) return;
-  $("#go").disabled = true; setStatus("Searching the regulations…");
+  const mine = ++asking;
+  $("#go").disabled = true; setStatus("Searching the regulations", false, true);
   try {
     const a = await api("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: q, mode: $("#mode").value }) });
-    setStatus(""); $("#samples").hidden = true; render(a);
-  } catch (e) { setStatus(e.message, true); }
-  finally { $("#go").disabled = false; }
+    if (mine !== asking) return;
+    $("#samples").hidden = true; render(a);
+    setStatus(a.abstained ? "No supporting text found in the indexed regulations."
+      : `Answer ready, quoting ${a.citations.length} ${a.citations.length === 1 ? "source" : "sources"}.`);
+  } catch (e) { if (mine === asking) setStatus(e.message, true); }
+  finally { if (mine === asking) $("#go").disabled = false; }
 }
 
 function render(a) {
@@ -67,6 +71,8 @@ function render(a) {
       (m ? m[2].match(/\d+/g) : []).forEach(n => {
         const s = el("sup"); const link = el("a", null, n); link.href = "#src-" + n; link.dataset.n = n;
         link.addEventListener("mouseenter", () => hi(n, true)); link.addEventListener("mouseleave", () => hi(n, false));
+        link.addEventListener("focus", () => hi(n, true)); link.addEventListener("blur", () => hi(n, false));
+        link.setAttribute("aria-label", `Source ${n}`);
         s.append(link); para.append(s);
       });
       para.append(" ");
@@ -173,7 +179,8 @@ async function loadEval() {
     });
     tr.append(el("td", null, r.p95_ms.toFixed(0))); tb.append(tr);
   });
-  box.append(tb);
+  const wrap = el("div", "scroll-x"); wrap.tabIndex = 0; wrap.setAttribute("role", "region"); wrap.setAttribute("aria-label", "Evaluation results"); wrap.append(tb);
+  box.append(wrap);
   box.append(el("p", null, "Lower is better for \"Refused a valid question\". The bold row is the configuration this site runs."));
 }
 

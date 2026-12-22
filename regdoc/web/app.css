@@ -5,6 +5,7 @@
   --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -40,6 +41,8 @@ main{padding:0 clamp(1rem,4vw,3rem) 4rem;max-width:1240px;margin:0 auto}
 .samples button:hover{border-left-color:var(--cobalt);color:var(--cobalt)}
 .status{min-height:1.5rem;margin:1.2rem 0 0;color:var(--muted)}
 .status.err{color:var(--stamp)}
+.status.busy::after{content:"";display:inline-block;width:.9rem;height:.9rem;margin-left:.6rem;vertical-align:-2px;border:2px solid var(--rule);border-top-color:var(--cobalt);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 .result{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:2.5rem 3rem;margin-top:1.5rem}
 .answer-col{min-width:0}
@@ -49,7 +52,7 @@ main{padding:0 clamp(1rem,4vw,3rem) 4rem;max-width:1240px;margin:0 auto}
 @keyframes sweep{from{background-size:0 55%}to{background-size:100% 55%}}
 .answer sup{font:700 .72rem var(--sans);margin-left:.15em}
 .answer sup a{color:var(--cobalt);text-decoration:none;padding:0 .15em;border-radius:2px}
-.answer sup a:hover,.answer sup a.on{background:var(--cobalt);color:#fff}
+.answer sup a:hover,.answer sup a:focus-visible,.answer sup a.on{background:var(--cobalt);color:#fff}
 
 .stamp{border:2px solid var(--stamp);color:var(--stamp);display:inline-block;padding:.35rem .8rem;font:700 1rem var(--sans);transform:rotate(-1.2deg);margin:0 0 1rem;border-radius:2px}
 .nearest{font:400 1.1rem/1.5 var(--serif);max-width:36rem}
@@ -97,7 +100,8 @@ main{padding:0 clamp(1rem,4vw,3rem) 4rem;max-width:1240px;margin:0 auto}
 .eval{max-width:62rem;padding-top:2.5rem}
 .eval h2{font:600 1.7rem/1.25 var(--serif);margin:0 0 .5rem}
 .eval p{max-width:42rem;color:var(--muted)}
-.eval table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem}
+.scroll-x{overflow-x:auto;margin:1.5rem 0}
+.eval table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
 .eval th{text-align:left;font-weight:600;color:var(--muted);font-size:.85rem;padding:.4rem .8rem .5rem 0}
 .eval td{padding:.55rem .8rem .55rem 0;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
 .eval tr.best td{font-weight:700}
@@ -110,4 +114,4 @@ main{padding:0 clamp(1rem,4vw,3rem) 4rem;max-width:1240px;margin:0 auto}
   .sources{position:static;max-height:none}
   .corpus{margin-left:0;flex-basis:100%}
 }
-@media (prefers-reduced-motion:reduce){.quote{animation:none}}
+@media (prefers-reduced-motion:reduce){.quote,.status.busy::after{animation:none}}
