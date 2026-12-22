@@ -18,7 +18,7 @@ jobs:
       - name: Unit and API tests
         shell: bash
         run: python -m pytest -v -ra 2>&1 | tee test-run.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: test-run, path: test-run.txt }
       - name: Evaluation gate (fails the build if retrieval or abstention quality regresses)
@@ -26,6 +26,6 @@ jobs:
       - name: Publish results to the job summary
         if: always()
         run: cat evals/results/hash.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: eval-results, path: evals/results }
