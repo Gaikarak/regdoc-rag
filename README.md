@@ -10,7 +10,13 @@
 
 
 
-![regdoc answering a multi-section question, with the cross-references it followed](docs/demo.png)
+![An answer quoting three sections, each one lit up in the rings of pages](docs/demo.jpg)
+
+Every page in the rings is a real section, and every line between them is a real cross-reference. An answer lights the pages it was taken from. Click any page to read it.
+
+When the regulations do not hold the answer, it says so:
+
+![A question outside the regulations is refused](docs/demo-refusal.jpg)
 
 ## Why this is built the way it is
 
@@ -94,6 +100,7 @@ For real semantic embeddings, `pip install -r requirements-fast.txt` and set `EM
 |---|---|
 | `POST /api/ask` | `{question, mode?, k?}` returns the answer, citations, retrieved passages and per-stage timings |
 | `GET /api/section/{doc}/{sec}` | full text of a section plus what it cites and what cites it |
+| `GET /api/map` | every section and the sections it cites, which is what the 3D view draws |
 | `GET /api/eval` | the evaluation results shown in the UI |
 | `GET /health`, `GET /metrics` | health with index stats; Prometheus metrics |
 
@@ -105,4 +112,6 @@ Source text is the US Code of Federal Regulations, Title 21, from [eCFR](https:/
 
 ## Evidence
 
-- [Recorded local test run](docs/proof/test-run.txt) with the environment header: 36 passed in 5.28s.
+- [Recorded local test run](docs/proof/test-run.txt) with the environment header: 38 passed.
+
+<a href="https://github.com/Gaikarak"><img src="docs/signature.svg" alt="Designed and developed by Ak" width="260"></a>
