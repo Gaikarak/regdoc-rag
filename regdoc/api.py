@@ -9,6 +9,7 @@ import uuid
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -67,16 +68,19 @@ def create_app(service: RagService | None = None, rate_per_minute: int | None = 
     async def headers(request: Request, call_next):
         rid = request.headers.get("x-request-id", uuid.uuid4().hex[:12])
         resp = await call_next(request)
+        cache = "public, max-age=604800" if request.url.path.startswith("/static/vendor/") else "no-store"
         resp.headers.update(
             {
                 "X-Request-ID": rid,
                 "Content-Security-Policy": CSP,
                 "X-Content-Type-Options": "nosniff",
                 "Referrer-Policy": "no-referrer",
-                "Cache-Control": resp.headers.get("Cache-Control", "no-store"),
+                "Cache-Control": resp.headers.get("Cache-Control", cache),
             }
         )
         return resp
+
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
 
     @app.get("/health")
     def health():
@@ -136,6 +140,26 @@ def create_app(service: RagService | None = None, rate_per_minute: int | None = 
             "cites": sorted(out_),
             "cited_by": sorted(in_),
         }
+
+    @app.get("/api/map")
+    def section_map():
+        """Every section and the sections it cites, which is what the 3D view draws."""
+        corpus = svc().corpus
+        first = {}
+        for c in corpus.chunks:
+            first.setdefault(c.sec_id, c)
+        return [
+            {
+                "id": sec_id,
+                "doc_id": c.doc_id,
+                "section": c.section,
+                "heading": c.heading,
+                "group": c.path[1] if len(c.path) > 1 else "",
+                "passages": len(corpus.by_sec[sec_id]),
+                "cites": sorted(corpus.graph.neighbours(sec_id)[0]),
+            }
+            for sec_id, c in first.items()
+        ]
 
     @app.get("/api/eval")
     def eval_results():

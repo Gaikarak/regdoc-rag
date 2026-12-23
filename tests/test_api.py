@@ -87,3 +87,16 @@ def test_metrics_and_ui_served(client):
         client.get("/static/app.js").status_code == 200 and client.get("/static/app.css").status_code == 200
     )
     assert client.get("/api/eval").status_code in (200, 404)
+
+
+def test_map_lists_every_section_once_and_only_links_known_ones(client):
+    sections = client.get("/api/map").json()
+    ids = [s["id"] for s in sections]
+    assert ids and len(ids) == len(set(ids))
+    assert {r for s in sections for r in s["cites"]} <= set(ids)
+    assert any(s["cites"] for s in sections) and all(s["passages"] >= 1 for s in sections)
+
+
+def test_vendored_files_are_cached_and_pages_are_not(client):
+    assert "max-age" in client.get("/static/vendor/three-kit.js").headers["cache-control"]
+    assert client.get("/").headers["cache-control"] == "no-store"

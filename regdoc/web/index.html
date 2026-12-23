@@ -5,50 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>regdoc: ask the regulations</title>
 <meta name="description" content="Citation-grounded question answering over FDA regulations. Every answer quotes its source and says so when it cannot find one.">
+<meta name="theme-color" content="#060918">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23060918%27/%3E%3Cpath d=%27M8 6h12l4 4v16H8z%27 fill=%27none%27 stroke=%27%238fd8ff%27 stroke-width=%272%27/%3E%3Cpath d=%27M12 16h8%27 stroke=%27%23ffe680%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/signature.css">
 <link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/app.js"></script>
 </head>
 <body>
 <header class="top">
-  <a class="mark" href="/" aria-label="regdoc home">reg<span>doc</span></a>
-  <nav class="tabs" aria-label="Views">
-    <button class="tab" id="tab-ask" aria-current="page">Ask</button>
-    <button class="tab" id="tab-eval">Evaluation</button>
+  <a class="wordmark" href="/">regdoc</a>
+  <nav aria-label="Views">
+    <button type="button" id="tab-ask" aria-current="page">Ask</button>
+    <button type="button" id="tab-eval">Evaluation</button>
   </nav>
-  <p class="corpus" id="corpus" aria-live="polite"></p>
 </header>
 
-<main id="view-ask">
+<div class="stage" id="stage" aria-hidden="true"></div>
+
+<main id="view-ask" class="over">
+  <h1>Ask the regulations. Get the clause.</h1>
+  <p class="lede" id="corpus">Every answer quotes its source, or says there isn't one.</p>
   <form id="ask-form" class="ask" autocomplete="off">
     <label for="q" class="sr">Your question</label>
-    <input id="q" name="q" type="text" maxlength="1000" placeholder="Ask about the regulations" required>
-    <button type="submit" id="go">Ask</button>
+    <input id="q" name="q" type="text" maxlength="1000" placeholder="How long must batch records be kept?" required>
+    <button type="submit" id="go" class="primary">Ask</button>
   </form>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <section id="reader" class="reader" aria-label="Section text" tabindex="-1" hidden></section>
+
+  <article id="result" class="result" hidden>
+    <div id="answer" class="answer"></div>
+    <div id="trail" class="trail" hidden></div>
+    <div id="meters" class="meters"></div>
+    <section id="sources" class="sources" aria-label="Sources"></section>
+    <section id="ledger" class="ledger" aria-label="How the passages were found"></section>
+  </article>
+
+  <section id="samples" class="samples" aria-label="Example questions"></section>
   <details class="settings">
     <summary>Retrieval settings</summary>
     <label for="mode">Method</label>
     <select id="mode"></select>
-    <p class="hint">Switch methods to see what each one retrieves for the same question.</p>
+    <p class="hint">Switch methods to see what each one finds for the same question.</p>
   </details>
-
-  <section id="samples" class="samples" aria-label="Example questions"></section>
-  <div id="status" class="status" role="status" aria-live="polite"></div>
-
-  <article id="result" class="result" hidden>
-    <div class="answer-col">
-      <div id="answer" class="answer"></div>
-      <div id="trail" class="trail" hidden></div>
-      <div id="meters" class="meters"></div>
-    </div>
-    <aside id="sources" class="sources" aria-label="Sources"></aside>
-    <section id="ledger" class="ledger" aria-label="How the passages were found"></section>
-  </article>
 </main>
 
-<main id="view-eval" hidden>
+<main id="view-eval" class="over" hidden>
   <div id="eval-body" class="eval"></div>
 </main>
 
-<footer class="foot">Answers quote the regulation text. They are not legal advice and not a substitute for the current official text.</footer>
-<script src="/static/app.js"></script>
+<footer class="signed">
+  Answers quote the regulation text. They are not legal advice and not a substitute for the current official text.<br>
+  <a class="signature" href="https://github.com/Gaikarak" target="_blank" rel="noreferrer" aria-label="Designed and developed by Ak. Opens GitHub.">
+    <svg viewBox="0 0 176 72" aria-hidden="true"><path pathLength="1" d="M8 62C20 46 32 22 41 7c3 18 6 38 12 55"/><path pathLength="1" d="M18 45c18-7 40-9 62-8"/><path pathLength="1" d="M85 6c-4 18-7 38-8 56M112 21C102 31 91 38 80 41c12 2 20 12 30 18 14 8 38 3 60-9"/></svg>
+    <span>Designed and developed by Ak</span>
+  </a>
+</footer>
 </body>
 </html>
