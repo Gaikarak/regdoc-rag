@@ -1,49 +1,55 @@
 # Recorded local test run
-# repo:     regdoc-rag (working tree on top of commit c2c4494)
-# date:     2026-12-22T05:31Z
+# repo:     regdoc-rag (working tree on top of commit f570481)
+# date:     2026-12-23T16:08Z
 # python:   3.13.2 Windows 11
-# command:  python -m pytest -v 
+# command:  python -m pytest -v
 # the CI workflow re-runs this on every push (Python 3.11 and 3.12); see the badge in the README
 
-The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
 ============================= test session starts =============================
-platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Python313\python.exe
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- 
+rootdir: .
+plugins: anyio-4.16.0, huggingface_hub-2.8.0, langsmith-0.17.0, platformdirs-4.16.0, asyncio-1.5.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collecting ... collected 36 items
+collecting ... collected 38 items
+
 tests/test_api.py::test_health_stats_and_headers PASSED                  [  2%]
 tests/test_api.py::test_ask_returns_cited_answer PASSED                  [  5%]
-tests/test_api.py::test_ask_abstains_via_api PASSED                      [  8%]
-tests/test_api.py::test_validation[body0-422] PASSED                     [ 11%]
+tests/test_api.py::test_ask_abstains_via_api PASSED                      [  7%]
+tests/test_api.py::test_validation[body0-422] PASSED                     [ 10%]
 tests/test_api.py::test_validation[body1-422] PASSED                     [ 13%]
-tests/test_api.py::test_validation[body2-422] PASSED                     [ 16%]
-tests/test_api.py::test_validation[body3-422] PASSED                     [ 19%]
-tests/test_api.py::test_validation[body4-422] PASSED                     [ 22%]
-tests/test_api.py::test_section_endpoint_and_404 PASSED                  [ 25%]
-tests/test_api.py::test_rate_limit_returns_429_with_retry_after PASSED   [ 27%]
-tests/test_api.py::test_token_bucket_refills PASSED                      [ 30%]
-tests/test_api.py::test_metrics_and_ui_served PASSED                     [ 33%]
-tests/test_engine.py::test_markdown_corpus_structure PASSED              [ 36%]
-tests/test_engine.py::test_find_refs_variants PASSED                     [ 38%]
-tests/test_engine.py::test_long_sections_split_but_keep_address PASSED   [ 41%]
-tests/test_engine.py::test_ecfr_xml_parser PASSED                        [ 44%]
-tests/test_engine.py::test_rrf_math PASSED                               [ 47%]
-tests/test_engine.py::test_basic_relevance PASSED                        [ 50%]
-tests/test_engine.py::test_graph_recovers_multihop_that_text_search_misses PASSED [ 52%]
-tests/test_engine.py::test_explicit_section_reference_is_honoured PASSED [ 55%]
-tests/test_engine.py::test_bad_mode_rejected PASSED                      [ 58%]
-tests/test_engine.py::test_answer_is_cited_verbatim_and_supported PASSED [ 61%]
-tests/test_engine.py::test_abstains_out_of_domain_and_names_nearest PASSED [ 63%]
-tests/test_engine.py::test_multihop_answer_cites_both_sections PASSED    [ 66%]
-tests/test_engine.py::test_input_validation PASSED                       [ 69%]
-tests/test_engine.py::test_llm_answer_accepted_when_grounded PASSED      [ 72%]
-tests/test_engine.py::test_unsafe_llm_output_falls_back_to_extractive[reply0-hallucinated] PASSED [ 75%]
-tests/test_engine.py::test_unsafe_llm_output_falls_back_to_extractive[{"sentences": [{"text": "Passwords change every 90 days.", "cites": []}]}-uncited] PASSED [ 77%]
-tests/test_engine.py::test_unsafe_llm_output_falls_back_to_extractive[not json at all-bad json] PASSED [ 80%]
-tests/test_engine.py::test_unsafe_llm_output_falls_back_to_extractive[reply3-outage] PASSED [ 83%]
+tests/test_api.py::test_validation[body2-422] PASSED                     [ 15%]
+tests/test_api.py::test_validation[body3-422] PASSED                     [ 18%]
+tests/test_api.py::test_validation[body4-422] PASSED                     [ 21%]
+tests/test_api.py::test_section_endpoint_and_404 PASSED                  [ 23%]
+tests/test_api.py::test_rate_limit_returns_429_with_retry_after PASSED   [ 26%]
+tests/test_api.py::test_token_bucket_refills PASSED                      [ 28%]
+tests/test_api.py::test_metrics_and_ui_served PASSED                     [ 31%]
+tests/test_api.py::test_map_lists_every_section_once_and_only_links_known_ones PASSED [ 34%]
+tests/test_api.py::test_vendored_files_are_cached_and_pages_are_not PASSED [ 36%]
+tests/test_engine.py::test_markdown_corpus_structure PASSED              [ 39%]
+tests/test_engine.py::test_find_refs_variants PASSED                     [ 42%]
+tests/test_engine.py::test_long_sections_split_but_keep_address PASSED   [ 44%]
+tests/test_engine.py::test_ecfr_xml_parser PASSED                        [ 47%]
+tests/test_engine.py::test_rrf_math PASSED                               [ 50%]
+tests/test_engine.py::test_basic_relevance PASSED                        [ 52%]
+tests/test_engine.py::test_graph_recovers_multihop_that_text_search_misses PASSED [ 55%]
+tests/test_engine.py::test_explicit_section_reference_is_honoured PASSED [ 57%]
+tests/test_engine.py::test_bad_mode_rejected PASSED                      [ 60%]
+tests/test_engine.py::test_answer_is_cited_verbatim_and_supported PASSED [ 63%]
+tests/test_engine.py::test_abstains_out_of_domain_and_names_nearest PASSED [ 65%]
+tests/test_engine.py::test_multihop_answer_cites_both_sections PASSED    [ 68%]
+tests/test_engine.py::test_input_validation PASSED                       [ 71%]
+tests/test_engine.py::test_llm_answer_accepted_when_grounded PASSED      [ 73%]
+tests/test_engine.py::test_unsafe_llm_output_falls_back_to_extractive[reply0-hallucinated] PASSED [ 76%]
+tests/test_engine.py::test_unsafe_llm_output_falls_back_to_extractive[{"sentences": [{"text": "Passwords change every 90 days.", "cites": []}]}-uncited] PASSED [ 78%]
+tests/test_engine.py::test_unsafe_llm_output_falls_back_to_extractive[not json at all-bad json] PASSED [ 81%]
+tests/test_engine.py::test_unsafe_llm_output_falls_back_to_extractive[reply3-outage] PASSED [ 84%]
 tests/test_engine.py::test_persistence_roundtrip_and_embedder_guard PASSED [ 86%]
-tests/test_eval.py::test_covered_any_vs_all PASSED                       [ 88%]
-tests/test_eval.py::test_reciprocal_rank PASSED                          [ 91%]
+tests/test_eval.py::test_covered_any_vs_all PASSED                       [ 89%]
+tests/test_eval.py::test_reciprocal_rank PASSED                          [ 92%]
 tests/test_eval.py::test_percentile_edges PASSED                         [ 94%]
 tests/test_eval.py::test_dataset_is_well_formed PASSED                   [ 97%]
 tests/test_eval.py::test_eval_gate_passes_on_shipped_pipeline PASSED     [100%]
-============================= 36 passed in 5.28s ==============================
+
+============================= 38 passed in 3.24s ==============================
