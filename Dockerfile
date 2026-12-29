@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.15-slim
 WORKDIR /app
 # No model key is baked in; OPENROUTER_API_KEY / LLM_* are read at run time only. Without one the app answers extractively.
 ENV PYTHONUNBUFFERED=1 PORT=8000 EMBEDDER=fast FASTEMBED_CACHE_PATH=/models
